@@ -1,0 +1,75 @@
+# Ignore everything
+*
+
+# Root
+!.gitignore
+!README.md
+
+# phase1-local-vault
+!phase1-local-vault/
+!phase1-local-vault/README.md
+!phase1-local-vault/demo.sh
+!phase1-local-vault/policy.hcl
+!phase1-local-vault/policy-demo.sh
+!phase1-local-vault/kv-v2-policy.hcl
+!phase1-local-vault/kv-v2-demo.sh
+!phase1-local-vault/ttl-lease-demo.sh
+!phase1-local-vault/myapp-token-creator.hcl
+
+# phase2-machine-auth
+!phase2-machine-auth/
+!phase2-machine-auth/README.md
+!phase2-machine-auth/approle-demo.sh
+!phase2-machine-auth/terraform/
+!phase2-machine-auth/terraform/README.md
+!phase2-machine-auth/terraform/approle-policy.hcl
+!phase2-machine-auth/terraform/main.tf
+!phase2-machine-auth/terraform/variables.tf
+!phase2-machine-auth/terraform/policy.tf
+!phase2-machine-auth/terraform/approle.tf
+!phase2-machine-auth/terraform/outputs.tf
+
+# phase3-k8s
+!phase3-k8s/
+!phase3-k8s/README.md
+!phase3-k8s/3a-vault-on-k8s/
+!phase3-k8s/3a-vault-on-k8s/README.md
+!phase3-k8s/3a-vault-on-k8s/vault-values.yaml
+!phase3-k8s/3a-vault-on-k8s/k8s-auth-setup.sh
+!phase3-k8s/3b-secret-injection/
+!phase3-k8s/3b-secret-injection/README.md
+!phase3-k8s/3b-secret-injection/sidecar/
+!phase3-k8s/3b-secret-injection/sidecar/README.md
+!phase3-k8s/3b-secret-injection/sidecar/policy.hcl
+!phase3-k8s/3b-secret-injection/sidecar/deployment.yaml
+!phase3-k8s/3b-secret-injection/csi/
+!phase3-k8s/3b-secret-injection/csi/README.md
+!phase3-k8s/3b-secret-injection/csi/secret-provider-class.yaml
+!phase3-k8s/3b-secret-injection/csi/deployment.yaml
+!phase3-k8s/3b-secret-injection/vso/
+!phase3-k8s/3b-secret-injection/vso/README.md
+!phase3-k8s/3b-secret-injection/vso/policy.hcl
+!phase3-k8s/3b-secret-injection/vso/vault-auth.yaml
+!phase3-k8s/3b-secret-injection/vso/vault-static-secret.yaml
+!phase3-k8s/3c-eso/
+!phase3-k8s/3c-eso/README.md
+!phase3-k8s/3c-eso/rbac.yaml
+!phase3-k8s/3c-eso/secret-store.yaml
+!phase3-k8s/3c-eso/cluster-secret-store.yaml
+!phase3-k8s/3c-eso/external-secret.yaml
+
+# phase4-aws
+!phase4-aws/
+!phase4-aws/README.md
+!phase4-aws/terraform/
+!phase4-aws/terraform/README.md
+!phase4-aws/terraform/main.tf
+!phase4-aws/terraform/variables.tf
+!phase4-aws/terraform/outputs.tf
+!phase4-aws/terraform/eks.tf
+!phase4-aws/terraform/kms.tf
+!phase4-aws/terraform/irsa.tf
+!phase4-aws/terraform/vault-helm.tf
+!phase4-aws/terraform/vault-init.tf
+!phase4-aws/terraform/eso.tf
+!phase4-aws/terraform/vault-config.tf

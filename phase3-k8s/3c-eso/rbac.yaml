@@ -1,0 +1,34 @@
+# ANSWER KEY — work through README manually first.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: vault-eso-sa
+  namespace: external-secrets
+
+---
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: vault-eso-sa-auth-delegator
+subjects:
+  - kind: ServiceAccount
+    name: vault-eso-sa
+    namespace: external-secrets
+roleRef:
+  kind: ClusterRole
+  name: system:auth-delegator
+  apiGroup: rbac.authorization.k8s.io
+# Why system:auth-delegator?
+#
+# When ESO authenticates to Vault using the Kubernetes auth method, it presents
+# the vault-eso-sa JWT to Vault. Vault then calls the Kubernetes TokenReview API
+# to validate that JWT — essentially asking Kubernetes "is this token real?"
+#
+# For Vault to be able to call the TokenReview API on behalf of the sa token it
+# received, the ServiceAccount whose token Vault uses to make that call must have
+# the ability to create TokenReview objects. The system:auth-delegator ClusterRole
+# grants exactly this permission.
+#
+# Without this binding, Vault's token validation call would be rejected by the
+# Kubernetes API server and pod authentication would fail.

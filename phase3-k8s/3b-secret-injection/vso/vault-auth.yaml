@@ -1,0 +1,19 @@
+# ANSWER KEY — work through README manually first.
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: vault-auth
+  namespace: default
+spec:
+  # The auth method type — must match what was enabled in Vault (3a: vault auth enable kubernetes).
+  method: kubernetes
+  # The mount path of the Kubernetes auth method in Vault.
+  # Default mount path when you run "vault auth enable kubernetes" is "kubernetes".
+  mount: kubernetes
+  kubernetes:
+    # The Vault role to authenticate as.
+    # Must match the role created in 3a: bound to myapp-sa in the default namespace.
+    role: myapp
+    # The Kubernetes ServiceAccount VSO uses to obtain a JWT for authentication.
+    # VSO will use this SA's token when calling vault login.
+    serviceAccount: myapp-sa

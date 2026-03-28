@@ -1,0 +1,51 @@
+# ANSWER KEY — work through README manually first.
+# Compare against your own attempt before reading this file.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+      annotations:
+        # Tell the injector webhook to inject a vault-agent sidecar into this pod.
+        vault.hashicorp.com/agent-inject: "true"
+        # Which Kubernetes auth role to use when authenticating to Vault.
+        # Must match the role created in 3a (bound to myapp-sa, namespace default).
+        vault.hashicorp.com/role: "myapp"
+        # Request a secret from Vault at this path.
+        # The annotation key suffix (creds.txt) becomes the filename under /vault/secrets/.
+        vault.hashicorp.com/agent-inject-secret-creds.txt: "secret/data/myapp/creds"
+        # Go template that controls how the secret is rendered into the file.
+        # .Data.data because KV v2 wraps values under an extra "data" key.
+        vault.hashicorp.com/agent-inject-template-creds.txt: |
+          {{- with secret "secret/data/myapp/creds" -}}
+          username={{ .Data.data.username }}
+          password={{ .Data.data.password }}
+          {{- end }}
+    spec:
+      serviceAccountName: myapp-sa
+      containers:
+        - name: app
+          image: busybox
+          # Loop reading the secret file so the pod stays running and you can observe it.
+          command:
+            - sh
+            - -c
+            - |
+              while true; do
+                echo "==> reading /vault/secrets/creds.txt"
+                cat /vault/secrets/creds.txt
+                sleep 30
+              done
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "16Mi"

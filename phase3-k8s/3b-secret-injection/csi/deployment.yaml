@@ -1,0 +1,47 @@
+# ANSWER KEY — work through README manually first.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-csi
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: myapp-csi
+  template:
+    metadata:
+      labels:
+        app: myapp-csi
+    spec:
+      serviceAccountName: myapp-sa
+      containers:
+        - name: app
+          image: busybox
+          # Loop reading the secret files so the pod stays running and you can observe them.
+          command:
+            - sh
+            - -c
+            - |
+              while true; do
+                echo "==> username: $(cat /mnt/secrets/username)"
+                echo "==> password: $(cat /mnt/secrets/password)"
+                sleep 30
+              done
+          volumeMounts:
+            - name: vault-secrets
+              mountPath: "/mnt/secrets"
+              readOnly: true
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "16Mi"
+      volumes:
+        - name: vault-secrets
+          csi:
+            # This driver string is fixed — it identifies the Secrets Store CSI Driver.
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              # References the SecretProviderClass applied in secret-provider-class.yaml.
+              secretProviderClass: "vault-myapp-creds"

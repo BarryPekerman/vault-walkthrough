@@ -1,0 +1,44 @@
+# ANSWER KEY — work through README manually first.
+# Helm values for local minikube — single replica, file storage, injector disabled.
+
+server:
+  standalone:
+    # standalone mode: a single Vault pod with no HA or Raft consensus.
+    # Sufficient for local learning; do not use in production.
+    enabled: true
+
+    # HCL config block passed directly to the Vault process.
+    config: |
+      storage "file" {
+        # Write data to this path inside the container.
+        # Backed by the PersistentVolumeClaim defined below.
+        path = "/vault/data"
+      }
+
+      listener "tcp" {
+        address     = "0.0.0.0:8200"
+        # TLS disabled for local dev convenience.
+        # In production: provide tls_cert_file and tls_key_file instead.
+        tls_disable = 1
+      }
+
+  dataStorage:
+    # Creates a PersistentVolumeClaim so Vault data survives pod restarts.
+    # Without this, a pod restart loses all secrets (same as dev mode).
+    enabled: true
+    size: "1Gi"
+
+  auditStorage:
+    # Audit logging writes every request/response to disk.
+    # Disabled here to keep the setup minimal; enable in any real environment.
+    enabled: false
+
+injector:
+  # The Vault Agent Injector (mutating webhook) is disabled here.
+  # It is enabled in 3b-sidecar to demonstrate the sidecar injection pattern.
+  # Enabling it now would add the webhook before we are ready to use it.
+  enabled: false
+
+ui:
+  # The web UI is not needed for these exercises.
+  enabled: false
