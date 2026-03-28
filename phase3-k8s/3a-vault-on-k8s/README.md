@@ -149,19 +149,27 @@ vault write auth/kubernetes/config \
 
 This tells Vault: "when a pod presents a JWT, call this address to validate it."
 
-**12.** Seed a test secret that the exercises in 3b will read:
+**12.** Enable the KV v2 secrets engine. Unlike dev mode, a real Vault server does not auto-mount it:
+
+```bash
+vault secrets enable -path=secret kv-v2
+```
+
+**13.** Seed a test secret that the exercises in 3b will read:
 
 ```bash
 vault kv put secret/myapp/creds username=alice password=supersecret
 ```
 
-**13.** Write a policy that allows reading from the myapp path. The `<(...)` syntax is process substitution — it passes the heredoc as a file argument:
+**14.** Write a policy file `myapp-read-only.hcl` that grants `read` on `secret/data/myapp/*`, then load it:
 
 ```bash
-vault policy write myapp-read-only <(echo 'path "secret/data/myapp/*" { capabilities = ["read"] }')
+vault policy write myapp-read-only myapp-read-only.hcl
 ```
 
-**14.** Create a Kubernetes auth role. This binds a ServiceAccount in a specific namespace to the policy you just created:
+Compare your file against the answer key `myapp-read-only.hcl` in this directory.
+
+**15.** Create a Kubernetes auth role. This binds a ServiceAccount in a specific namespace to the policy you just created:
 
 ```bash
 vault write auth/kubernetes/role/myapp \
@@ -171,13 +179,13 @@ vault write auth/kubernetes/role/myapp \
   ttl=1h
 ```
 
-**15.** Create the ServiceAccount that pods will use:
+**16.** Create the ServiceAccount that pods will use:
 
 ```bash
 kubectl create serviceaccount myapp-sa
 ```
 
-**16.** Think through these questions before moving to 3b:
+**17.** Think through these questions before moving to 3b:
 
 - What would happen if a pod used the `default` ServiceAccount instead of `myapp-sa`? Would Vault issue it a token?
 - What would happen if a pod with `myapp-sa` ran in the `kube-system` namespace instead of `default`?

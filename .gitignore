@@ -28,6 +28,7 @@
 !phase2-machine-auth/terraform/policy.tf
 !phase2-machine-auth/terraform/approle.tf
 !phase2-machine-auth/terraform/outputs.tf
+!phase2-machine-auth/terraform/terraform.tfvars.example
 
 # phase3-k8s
 !phase3-k8s/
@@ -36,6 +37,7 @@
 !phase3-k8s/3a-vault-on-k8s/README.md
 !phase3-k8s/3a-vault-on-k8s/vault-values.yaml
 !phase3-k8s/3a-vault-on-k8s/k8s-auth-setup.sh
+!phase3-k8s/3a-vault-on-k8s/myapp-read-only.hcl
 !phase3-k8s/3b-secret-injection/
 !phase3-k8s/3b-secret-injection/README.md
 !phase3-k8s/3b-secret-injection/sidecar/
@@ -73,3 +75,4 @@
 !phase4-aws/terraform/vault-init.tf
 !phase4-aws/terraform/eso.tf
 !phase4-aws/terraform/vault-config.tf
+!phase4-aws/terraform/terraform.tfvars.example

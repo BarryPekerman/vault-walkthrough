@@ -1,0 +1,5 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit it.
+
+vault_addr  = "http://127.0.0.1:8200"
+vault_token = "root"

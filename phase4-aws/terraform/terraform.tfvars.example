@@ -1,0 +1,14 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit it.
+
+aws_region            = "us-east-1"
+cluster_name          = "vault-learning"
+vault_kms_key_alias   = "alias/vault-unseal"
+vault_namespace       = "vault"
+eso_namespace         = "external-secrets"
+vault_irsa_role_name  = "vault-irsa"
+eso_irsa_role_name    = "eso-vault-irsa"
+
+# Populated after Vault is initialized — leave blank on first apply
+vault_addr  = ""
+vault_token = ""

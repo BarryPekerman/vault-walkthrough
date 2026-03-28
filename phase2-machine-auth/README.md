@@ -300,20 +300,13 @@ terraform/outputs.tf
 
 ### Using `terraform.tfvars` (Recommended for Local Dev)
 
-Instead of passing `-var="vault_token=root"` every time, create a `terraform.tfvars` file:
-
-```hcl
-vault_token = "root"
-```
-
-Terraform automatically reads this file. **Add it to `.gitignore` immediately:**
+Instead of passing `-var="vault_token=root"` every time, copy the example file and fill it in:
 
 ```bash
-echo "terraform.tfvars" >> ../.gitignore
-echo ".terraform/" >> ../.gitignore
-echo "*.tfstate" >> ../.gitignore
-echo "*.tfstate.backup" >> ../.gitignore
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
 ```
+
+Then edit `terraform.tfvars` with your values. Terraform automatically reads it. It is already gitignored — do not commit it.
 
 Then apply without the `-var` flag:
 
